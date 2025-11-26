@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart Hospital Management AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div>
+          <h1>Smart Hospital Management AI</h1>
+          <p class="subtitle">
+            Predict patient flow, bed availability, and emergency surge patterns.
+          </p>
+        </div>
+        <div class="badge">Optimization + Predictive Modeling</div>
+      </header>
+
+      <main class="layout">
+        <!-- INPUT PANEL -->
+        <section class="card input-card">
+          <h2>Scenario Inputs</h2>
+          <form id="predictionForm">
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="opd">Scheduled OPD Appointments (today)</label>
+              <input
+                type="number"
+                id="opd"
+                name="opd"
+                min="0"
+                value="120"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="current_er">Current ER Patients</label>
+              <input
+                type="number"
+                id="current_er"
+                name="current_er"
+                min="0"
+                value="15"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="current_inpatients">Current Inpatients</label>
+              <input
+                type="number"
+                id="current_inpatients"
+                name="current_inpatients"
+                min="0"
+                value="140"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="season">Season</label>
+                <select id="season" name="season">
+                  <option value="normal">Normal</option>
+                  <option value="flu">Flu Season</option>
+                  <option value="monsoon">Monsoon</option>
+                  <option value="holiday">Holiday/Festival</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="staff_level">Staffing Level</label>
+                <select id="staff_level" name="staff_level">
+                  <option value="normal">Normal</option>
+                  <option value="low">Low / Understaffed</option>
+                  <option value="high">High / Extra Staff</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="predictBtn">
+              Run Prediction
+            </button>
+            <p id="statusText" class="status-text"></p>
+          </form>
+        </section>
+
+        <!-- OUTPUT PANEL -->
+        <section class="output-section">
+          <div class="card">
+            <h2>Predicted Patient Flow (Next 24 Hours)</h2>
+            <div class="metrics-grid">
+              <div class="metric">
+                <div class="metric-label">ER Patients</div>
+                <div class="metric-value" id="erValue">–</div>
+                <div class="metric-tag" id="erRisk">Risk: –</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">New Inpatients</div>
+                <div class="metric-value" id="inpatientValue">–</div>
+                <div class="metric-tag">Admissions Forecast</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Bed Occupancy</div>
+                <div class="metric-value" id="bedOccValue">–%</div>
+                <div class="metric-tag" id="bedRisk">Risk: –</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Bed Optimization Summary</h2>
+            <div class="beds-summary">
+              <div>
+                <p>Total Beds: <span id="totalBeds">–</span></p>
+                <p>Predicted Occupied: <span id="occupiedBeds">–</span></p>
+                <p>Predicted Free: <span id="freeBeds">–</span></p>
+              </div>
+              <div>
+                <p>Total Shortage: <span id="totalShortage">–</span></p>
+                <p>ICU Shortage: <span id="icuShortage">–</span></p>
+                <p>General Shortage: <span id="generalShortage">–</span></p>
+                <p>Maternity Shortage: <span id="maternityShortage">–</span></p>
+              </div>
+            </div>
+
+            <h3>Recommended Bed Allocation</h3>
+            <div class="allocation-grid">
+              <div class="alloc-card">
+                <h4>ICU</h4>
+                <p>Capacity: <span id="icuCap">–</span></p>
+                <p>Demand: <span id="icuDemand">–</span></p>
+              </div>
+              <div class="alloc-card">
+                <h4>General</h4>
+                <p>Capacity: <span id="generalCap">–</span></p>
+                <p>Demand: <span id="generalDemand">–</span></p>
+              </div>
+              <div class="alloc-card">
+                <h4>Maternity</h4>
+                <p>Capacity: <span id="maternityCap">–</span></p>
+                <p>Demand: <span id="maternityDemand">–</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>AI Recommendations</h2>
+            <ul id="suggestionsList" class="suggestions-list">
+              <li class="placeholder">
+                Run a prediction to see prioritized operational actions.
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        Smart Hospital Management AI • Built with Python (Flask), HTML, CSS, and
+        JavaScript
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
